@@ -5,7 +5,7 @@ description: 'Health check of the whole vault: invalid metadata, broken links, n
 
 # Vault check
 
-`vault` below stands for `python3 .claude/_engine/vault.py`, run from the vault root. Every command here only reads.
+`vault` below stands for `python3 .agents/_engine/vault.py`, run from the vault root. Every command here only reads.
 
 | Need | Command |
 | - | - |

@@ -86,7 +86,7 @@ User: "today" / "start my day" / "kick me" / "feed" / "briefing"
 
 ## Context Gathering
 
-Use `obsidian` CLI and built-in tools (Glob, Read, Grep) directly. Gather broadly — the more
+Use `obsidian` CLI and local file tools directly. Gather broadly — the more
 context, the better the briefing.
 
 ### Recent daily notes
@@ -113,13 +113,13 @@ For each active project:
 
 ### Recent vault activity
 ```bash
-obsidian recents   # recently opened files (cross-platform, replaces Glob sort by mtime)
+obsidian recents   # recently opened files (cross-platform)
 ```
-Also use Glob for broader scoping:
+Also use glob patterns for broader scoping:
 ```
-Glob: base/notes/**/*.md   -> 5-10 newest by modification time
-Glob: sources/**/*.md      -> 3-5 newest by modification time
-Glob: base/additions/**/*.md -> 3-5 newest by modification time
+base/notes/**/*.md     -> 5-10 newest by modification time
+sources/**/*.md        -> 3-5 newest by modification time
+base/additions/**/*.md -> 3-5 newest by modification time
 ```
 Read titles and first ~50 lines to understand what's being worked on.
 

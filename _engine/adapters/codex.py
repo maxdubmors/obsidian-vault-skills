@@ -1,6 +1,6 @@
-"""Claude Code hooks.
+"""Codex hooks.
 
-pre-tool-use   before Write, Edit or MultiEdit.
+pre-tool-use   before apply_patch.
                Protected zone: the first attempt is stopped with a notice. The
                same edit repeated within ten minutes goes through. The agent is
                warned before the change, nothing is forbidden for good, and no
@@ -37,13 +37,35 @@ def run(event: str, vault_root=None) -> int:
         payload = json.load(sys.stdin)
     except ValueError:
         return 0
-    file_path = (payload.get("tool_input") or {}).get("file_path")
-    if not file_path:
+    if payload.get("tool_name") != "apply_patch":
+        return 0
+    patch = (payload.get("tool_input") or {}).get("command")
+    if not isinstance(patch, str):
         return 0
     vault = Vault(vault_root)
-    path = vault.rel(file_path)
-    if path.startswith("/") or path.startswith(".."):
-        return 0
+    cwd = Path(payload.get("cwd") or vault.root)
+    result = 0
+    for path in _patch_paths(vault, cwd, patch):
+        if _run_for_path(event, vault, path) == 2:
+            result = 2
+    return result
+
+
+def _patch_paths(vault: Vault, cwd: Path, patch: str) -> List[str]:
+    """List each affected vault path once, in patch order."""
+    paths = []
+    for line in patch.splitlines():
+        header, _, name = line.partition(": ")
+        if header not in ("*** Add File", "*** Update File", "*** Delete File", "*** Move to") or not name:
+            continue
+        path = vault.rel(str(cwd / name))
+        if path.startswith("/") or path.startswith(".."):
+            continue
+        paths.append(path)
+    return list(dict.fromkeys(paths))
+
+
+def _run_for_path(event: str, vault: Vault, path: str) -> int:
     key = hashlib.sha1(path.encode("utf-8")).hexdigest()
     state = vault.local_dir / "state"
     snapshot = state / "pre" / f"{key}.json"
@@ -78,7 +100,7 @@ def run(event: str, vault_root=None) -> int:
         fresh = [f for f in findings if known is None or _signature(f) not in known]
         older = [f for f in findings if f not in fresh]
         older_errors = sum(1 for f in older if f.severity == "error")
-        tail = f'python3 .claude/_engine/vault.py check "{path}"'
+        tail = f'python3 .agents/_engine/vault.py check "{path}"'
         if fresh:
             text = render(path, fresh)
             if older:

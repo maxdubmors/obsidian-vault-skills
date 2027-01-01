@@ -9,12 +9,12 @@ Create and edit valid Obsidian Flavored Markdown. Obsidian extends CommonMark an
 
 ## Workflow: Creating an Obsidian Note
 
-1. **Create the note** through its matching vault skill and `python3 .claude/_engine/vault.py new`. The manifest defines its properties. Use the engine for later property changes. The YAML examples below illustrate the stored format.
+1. **Create the note** through its matching vault skill and `python3 .agents/_engine/vault.py new`. The manifest defines its properties. Use the engine for later property changes. The YAML examples below illustrate the stored format.
 2. **Write content** using standard Markdown for structure, plus Obsidian-specific syntax below.
 3. **Link related notes** using wikilinks (`[[Note]]`) for internal vault connections, or standard Markdown links for external URLs.
 4. **Embed content** from other notes, images, or PDFs using the `![[embed]]` syntax. See [EMBEDS.md](references/EMBEDS.md) for all embed types.
 5. **Add callouts** for highlighted information using `> [!type]` syntax. See [CALLOUTS.md](references/CALLOUTS.md) for all callout types.
-6. **Verify** the note renders correctly in Obsidian's reading view. After a direct body edit, run `python3 .claude/_engine/vault.py check "path/to/note.md"` if hooks are unavailable.
+6. **Verify** the note renders correctly in Obsidian's reading view. After a direct body edit, run `python3 .agents/_engine/vault.py check "path/to/note.md"` if hooks are unavailable.
 
 ## Vault settings
 

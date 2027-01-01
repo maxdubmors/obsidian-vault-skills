@@ -35,7 +35,7 @@ Create regular knowledge notes in `base/notes/` — the primary location for kno
 
 ## Creating the note
 
-`vault` below stands for `python3 .claude/_engine/vault.py`, run from the vault root.
+`vault` below stands for `python3 .agents/_engine/vault.py`, run from the vault root.
 
 | Need | Command |
 | - | - |

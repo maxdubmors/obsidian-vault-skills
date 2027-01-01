@@ -11,11 +11,11 @@ import sys
 
 def run_hook(agent: str, event: str, vault_root=None) -> int:
     try:
-        if agent == "claude-code":
-            from . import claude_code
+        if agent == "codex":
+            from . import codex
 
-            return claude_code.run(event, vault_root)
-        print(f'Unknown agent "{agent}". Known: claude-code.', file=sys.stderr)
+            return codex.run(event, vault_root)
+        print(f'Unknown agent "{agent}". Known: codex.', file=sys.stderr)
         return 0
     except Exception as exc:  # a broken hook must never block the agent
         print(f"vault engine hook failed: {exc}", file=sys.stderr)

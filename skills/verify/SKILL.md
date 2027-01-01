@@ -1,11 +1,11 @@
 ---
 name: verify
-description: 'Verify only claims marked [?] or [? note] in a vault note against primary sources, replication evidence, and competing theories; patch the marked passages and add source callouts. INVOKE only when the user explicitly asks to verify those markers, or invokes /verify or $verify. Triggers: "verify marked claims", "проверь отмеченные утверждения", "верифицируй маркеры", "проверь маркеры [?]". NOT for general fact-checking, unmarked claims, or literature reviews.'
+description: 'Verify only claims marked [?] or [? note] in a vault note against primary sources, replication evidence, and competing theories; patch the marked passages and add source callouts. INVOKE only when the user explicitly asks to verify those markers, or invokes $verify. Triggers: "verify marked claims", "проверь отмеченные утверждения", "верифицируй маркеры", "проверь маркеры [?]". NOT for general fact-checking, unmarked claims, or literature reviews.'
 ---
 
 # Verify marked claims
 
-Use the note path supplied by the user. When invoked manually, use `$ARGUMENTS` as the path. If no path is supplied and the current note is available in context, use that note.
+Use the note path supplied by the user. If no path is supplied and the current note is available in context, use that note.
 
 ## Workflow
 
@@ -17,7 +17,7 @@ For each marker, run this pipeline:
 1. FETCH
    Find the most authoritative primary source for the original claim:
    the study, document, or specification the claim is based on.
-   Call web_fetch on the full page — not snippets.
+   Read the full page.
    If paywalled, find an open alternative.
 
 2. CONTEXTUALIZE
@@ -113,5 +113,5 @@ For each marker, run this pipeline:
 Footnotes at the bottom are for inline citation only —
 do not duplicate full source details there.
 
-Use web_search → web_fetch. Never write from snippets alone.
+Search the web, then open the sources. Never write from snippets alone.
 Process all markers before writing anything back to the note.

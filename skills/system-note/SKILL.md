@@ -15,7 +15,7 @@ description: 'Create structural system notes: meta-notes (thematic hubs), proble
 
 ## Commands
 
-Run from the vault root: `V="python3 .claude/_engine/vault.py"`
+Run from the vault root: `V="python3 .agents/_engine/vault.py"`
 
 | Need | Command |
 | - | - |

@@ -12,7 +12,7 @@ Supplementary material attached to an existing note, on two levels.
 
 ## Commands
 
-`vault` below stands for `python3 .claude/_engine/vault.py`, run from the vault root.
+`vault` below stands for `python3 .agents/_engine/vault.py`, run from the vault root.
 
 | Need | Command |
 | - | - |

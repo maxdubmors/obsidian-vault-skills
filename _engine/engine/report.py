@@ -15,7 +15,7 @@ def render(path: str, findings, schema_name: str = "") -> str:
     if len(shown) > MAX_FINDINGS:
         lines.append(f"  and {len(shown) - MAX_FINDINGS} more")
     if any(f.fixable for f in shown):
-        lines.append(f'  Items marked fixable: run python3 .claude/_engine/vault.py fix "{path}"')
+        lines.append(f'  Items marked fixable: run python3 .agents/_engine/vault.py fix "{path}"')
     manifests = sorted({f.manifest for f in shown if f.manifest})
     if manifests:
         lines.append(f"  Rules: {', '.join(manifests)}")

@@ -9,7 +9,7 @@ A source note is a structured container for knowledge extracted from an external
 
 ## Commands
 
-Run from the vault root: `V="python3 .claude/_engine/vault.py"`
+Run from the vault root: `V="python3 .agents/_engine/vault.py"`
 
 | Need | Command |
 | - | - |

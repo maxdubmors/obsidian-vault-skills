@@ -13,7 +13,7 @@ description: 'Create notes for people and organizations. INVOKE when user wants 
 
 ## Commands
 
-Run from the vault root: `V="python3 .claude/_engine/vault.py"`
+Run from the vault root: `V="python3 .agents/_engine/vault.py"`
 
 | Need | Command |
 | - | - |

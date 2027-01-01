@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 from helpers import ENGINE_DIR, GOOD_NOTE, VaultCase
 
@@ -16,9 +17,13 @@ class CliTest(VaultCase):
                               input=stdin, capture_output=True, text=True, encoding="utf-8")
         return proc.returncode, proc.stdout, proc.stderr
 
-    def hook(self, file_path, tool="Edit", event="post-tool-use"):
-        payload = {"tool_name": tool, "cwd": self.root, "tool_input": {"file_path": file_path}}
-        return self.run_cli("hook", "claude-code", event, stdin=json.dumps(payload))
+    def patch_hook(self, changes, event="post-tool-use", cwd=None, tool="apply_patch"):
+        patch = f"*** Begin Patch\n{changes}\n*** End Patch"
+        payload = {"tool_name": tool, "cwd": cwd or self.root, "tool_input": {"command": patch}}
+        return self.run_cli("hook", "codex", event, stdin=json.dumps(payload))
+
+    def hook(self, file_path, event="post-tool-use"):
+        return self.patch_hook(f"*** Update File: {file_path}\n@@\n-old\n+new", event)
 
     def test_check_exit_codes_and_json(self):
         good = self.write("base/notes/good.md", GOOD_NOTE)
@@ -88,6 +93,8 @@ class CliTest(VaultCase):
         code, _, err = self.hook(full)
         self.assertEqual(code, 2)
         self.assertIn("[warning, fixable] fixed:", err)
+        self.assertIn('python3 .agents/_engine/vault.py fix "base/notes/legacy.md"', err)
+        self.assertIn('python3 .agents/_engine/vault.py check "base/notes/legacy.md"', err)
         self.assertNotIn("options:", err)
         self.assertIn("1 older finding(s)", err)
         self.assertIn("options:", self.hook(full)[2], "without a snapshot everything is listed")
@@ -109,14 +116,53 @@ class CliTest(VaultCase):
 
     def test_protected_zone_notice_for_agents_without_a_pre_hook(self):
         self.write("base/categories/new.md", "---\ntags:\n  - system/category\n---\n")
-        code, _, err = self.hook(f"{self.root}/base/categories/new.md", tool="Write")
+        code, _, err = self.patch_hook("*** Add File: base/categories/new.md\n+new")
         self.assertEqual(code, 2)
         self.assertIn("protected zone", err)
 
+    def test_patch_checks_each_note_once_relative_to_cwd(self):
+        first = self.write("base/notes/first note.md", GOOD_NOTE)
+        second = "base/notes/second.md"
+        patch = ("*** Update File: first note.md\n@@\n-old\n+new\n"
+                 "*** Add File: second.md\n+*** Delete File: ../categories/science.md")
+        cwd = f"{self.root}/base/notes"
+        self.assertEqual(self.patch_hook(patch, "pre-tool-use", cwd), (0, "", ""))
+        for path in (first, second):
+            self.write(path, GOOD_NOTE.replace("status: 📥", "status: 🟨"))
+        code, _, err = self.patch_hook(patch, cwd=cwd)
+        self.assertEqual(code, 2)
+        self.assertEqual(err.count("[error] options:"), 2)
+        self.assertIn(first, err)
+        self.assertIn(second, err)
+
+    def test_patch_warns_for_all_protected_paths_before_retry(self):
+        patch = ("*** Delete File: base/categories/science.md\n"
+                 "*** Update File: base/categories/art.md\n*** Move to: templates/art.md\n@@\n-x\n+y")
+        code, _, err = self.patch_hook(patch, "pre-tool-use")
+        self.assertEqual(code, 2)
+        self.assertEqual(err.count("Stopped once"), 3)
+        self.assertEqual(self.patch_hook(patch, "pre-tool-use"), (0, "", ""))
+
+    def test_move_checks_paths_independently(self):
+        old = self.write("base/notes/old.md", GOOD_NOTE.replace("status: 📥", "status: 🟨"))
+        new = "base/notes/new.md"
+        patch = f"*** Update File: {old}\n*** Move to: {new}\n@@\n-old\n+new"
+        self.assertEqual(self.patch_hook(patch, "pre-tool-use"), (0, "", ""))
+        (Path(self.root) / old).rename(Path(self.root) / new)
+        code, _, err = self.patch_hook(patch)
+        self.assertEqual(code, 2)
+        self.assertIn(new, err)
+        self.assertIn("[error] options:", err)
+        self.assertNotIn("older error", err)
+
+    def test_hook_ignores_shell_commands(self):
+        patch = "*** Delete File: base/categories/science.md"
+        self.assertEqual(self.patch_hook(patch, "pre-tool-use", tool="Bash"), (0, "", ""))
+
     def test_hook_never_crashes_the_agent(self):
-        self.assertEqual(self.run_cli("hook", "claude-code", "post-tool-use", stdin="not json")[0], 0)
+        self.assertEqual(self.run_cli("hook", "codex", "post-tool-use", stdin="not json")[0], 0)
         self.assertEqual(self.run_cli("hook", "other-agent", "post-tool-use", stdin="{}")[0], 0)
-        self.write(".claude/_engine/local/config.json", "{broken")
+        self.write(".agents/_engine/local/config.json", "{broken")
         good = self.write("base/notes/good.md", GOOD_NOTE)
         self.assertEqual(self.hook(f"{self.root}/{good}")[0], 0)
 
@@ -126,6 +172,7 @@ class CliTest(VaultCase):
         for check_id in ("required", "options", "link-exists", "task-id", "unknown-type"):
             self.assertIn(check_id, out)
         self.assertIn("Severity levels: off, info, warning, error", out)
+        self.assertIn(".agents/_engine/local/config.json", out)
         self.assertIn('"zones"', self.run_cli("config")[1])
 
 

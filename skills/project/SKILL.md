@@ -11,7 +11,7 @@ For project tasks use the `task-note` skill.
 
 ## Commands
 
-Run from the vault root: `V="python3 .claude/_engine/vault.py"`
+Run from the vault root: `V="python3 .agents/_engine/vault.py"`
 
 | Need | Command |
 | - | - |

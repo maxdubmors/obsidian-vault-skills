@@ -48,7 +48,7 @@ knap render -t '{{author|trim|replace:("\|":"-","/\s*,\s*/g":",")|split:","|map:
 
 This example assumes nonempty text. Guard optional fields with `{% if author %}...{% endif %}` to avoid empty links. For an array of objects, select names with `map:item => item.name` before interpolating `${item}`. A Knap arrow expression cannot call a filter. Use the same pattern with `base/productions/` for publishers or journals.
 
-For vault work, preview on stdout. Create notes and update properties through the matching vault skill and `python3 .claude/_engine/vault.py`. The standalone file and batch examples below are for exports outside the vault. When passing highlights to Templater, keep the user's escape for literal `<%` sequences.
+For vault work, preview on stdout. Create notes and update properties through the matching vault skill and `python3 .agents/_engine/vault.py`. The standalone file and batch examples below are for exports outside the vault. When passing highlights to Templater, keep the user's escape for literal `<%` sequences.
 
 ## Usage
 

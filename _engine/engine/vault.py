@@ -81,7 +81,7 @@ class Vault:
         self.root = Path(root).resolve() if root else find_root()
         # User owned part of the engine: config, own checks, cache. An engine
         # update replaces everything in `_engine/` except this folder.
-        self.local_dir = self.root / ".claude" / "_engine" / "local"
+        self.local_dir = self.root / ".agents" / "_engine" / "local"
         self.use_cache = use_cache
         self.config = self._load_config()
         self._entries: Optional[Dict[str, Dict[str, Any]]] = None

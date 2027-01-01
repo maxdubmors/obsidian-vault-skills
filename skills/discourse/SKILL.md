@@ -89,7 +89,7 @@ Where `<type>` is one of: `question`, `context`, `observation`, `claim`, `eviden
 ### When the user wants to build or extend a discourse graph:
 
 1. **Understand the topic** — ask the user about the research question or area of interest
-2. **Search for existing notes** — use Grep/Glob to find relevant notes already in the vault that could serve as discourse nodes
+2. **Search for existing notes** — find relevant notes already in the vault that could serve as discourse nodes
 3. **Suggest node types** — for each relevant note or idea, suggest which discourse type fits and where it belongs in the hierarchy
 4. **Validate structure** — check parent-child relations, identify gaps (e.g. claims without evidence, questions without context)
 5. **Create only on request** — when the user confirms, create the hierarchy note and/or individual node notes

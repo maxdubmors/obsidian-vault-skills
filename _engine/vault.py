@@ -319,7 +319,7 @@ def cmd_audit(engine: Engine, args) -> int:
 
 
 def cmd_checks(engine: Engine, args) -> int:
-    print(f"Severity levels: {', '.join(LEVELS)}. Override in .claude/_engine/local/config.json under \"checks\".")
+    print(f"Severity levels: {', '.join(LEVELS)}. Override in .agents/_engine/local/config.json under \"checks\".")
     for module in engine.checks + engine.computes:
         origin = "local" if "/local/" in str(getattr(module, "__file__", "")) else "engine"
         level = engine.vault.config.get("checks", {}).get(module.ID, "default")

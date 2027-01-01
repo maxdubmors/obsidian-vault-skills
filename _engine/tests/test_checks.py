@@ -68,21 +68,21 @@ class ConfigTest(VaultCase):
     def test_severity_override_and_off(self):
         note = GOOD_NOTE.replace("status: 📥", "status: 🟨")
         self.write("base/notes/a.md", note)
-        self.write(".claude/_engine/local/config.json", '{"checks": {"options": "warning"}}')
+        self.write(".agents/_engine/local/config.json", '{"checks": {"options": "warning"}}')
         self.assertEqual([f.severity for f in self.engine().check_path("base/notes/a.md")], ["warning"])
-        self.write(".claude/_engine/local/config.json", '{"checks": {"options": "off"}}')
+        self.write(".agents/_engine/local/config.json", '{"checks": {"options": "off"}}')
         self.assertEqual(self.engine().check_path("base/notes/a.md"), [])
 
     def test_unknown_config_key_is_refused(self):
         from engine.vault import ConfigError
 
-        self.write(".claude/_engine/local/config.json", '{"chekcs": {}}')
+        self.write(".agents/_engine/local/config.json", '{"chekcs": {}}')
         with self.assertRaises(ConfigError) as caught:
             self.engine()
         self.assertIn("Known keys", str(caught.exception))
 
     def test_local_check_is_loaded(self):
-        self.write(".claude/_engine/local/checks/no_todo.py",
+        self.write(".agents/_engine/local/checks/no_todo.py",
                    'from engine.findings import Finding\nID = "no-todo"\nABOUT = "x"\n'
                    'def run(ctx):\n    return [Finding(ID, "Body has a TODO.")] if "TODO" in ctx.note.body else []\n')
         self.assertEqual(self.rules("base/notes/a.md", GOOD_NOTE + "TODO\n"), ["no-todo"])

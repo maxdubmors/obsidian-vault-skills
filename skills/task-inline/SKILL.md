@@ -45,7 +45,7 @@ Before creating tasks, dynamically discover existing categories:
 
 1. **Discover existing categories** — use either:
    - `obsidian files folder=base/categories ext=md` (CLI, cross-platform)
-   - Glob pattern: `base/categories/*.md` (Claude built-in Glob tool)
+   - Glob pattern: `base/categories/*.md`
 2. **Extract category tag** from filename (e.g., `artificial_intelligence.md` → `#category/artificial_intelligence`)
 3. **Match by relevance** — choose the most appropriate existing category based on task context
 4. **If no match exists** — omit category tag or ask user; NEVER invent categories
@@ -90,7 +90,7 @@ Add at end of task, after priority if present:
 
 ## Task Creation Workflow
 
-1. **Discover categories**: Use `Glob base/categories/*.md` to list available categories
+1. **Discover categories**: Use `base/categories/*.md` to list available categories
 2. **Match category**: Choose most relevant category for the task context
 3. **Determine type**: If unclear → use `inbox`
 4. **Handle unknown category**: Ask user or omit category tag; never invent

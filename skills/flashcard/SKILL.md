@@ -13,7 +13,7 @@ All flashcards follow this structure:
 
 ### Metadata
 
-Do not write frontmatter by hand. `vault` below stands for `python3 .claude/_engine/vault.py`, run from the vault root.
+Do not write frontmatter by hand. `vault` below stands for `python3 .agents/_engine/vault.py`, run from the vault root.
 
 ```bash
 vault new note/specific/exact --title "binary search" \
@@ -153,7 +153,7 @@ A divide-and-conquer sorting algorithm that partitions elements around a selecte
    - Code section: programming language decks
    - Look for patterns like `computer_science – cs` or `js – js`
 
-2. **Validate category exists** using Glob:
+2. **Validate category exists**:
    - Use `base/categories/*.md` to list available categories
    - Match the category from prefixes.md to existing category files
 
@@ -178,7 +178,7 @@ A divide-and-conquer sorting algorithm that partitions elements around a selecte
 
 1. **Validate category and deck FIRST**:
    - Read `home/prefixes.md` to get available decks
-   - Use Glob to verify category exists in `base/categories/`
+   - Verify category exists in `base/categories/`
    - If category doesn't exist, stop and ask user
 
 2. **Gather information from user**:
@@ -248,19 +248,19 @@ The `change-deck.py` script (included in this skill) helps reorganize flashcards
 
 From the Obsidian vault root:
 ```bash
-python3 .claude/skills/flashcard/change-deck.py [old_deck] [new_deck] [relative_path]
+python3 .agents/skills/flashcard/change-deck.py [old_deck] [new_deck] [relative_path]
 ```
 
 **Examples**:
 ```bash
 # Change all computer_science cards to computer_science/basics
-python3 .claude/skills/flashcard/change-deck.py "computer_science" "computer_science/basics"
+python3 .agents/skills/flashcard/change-deck.py "computer_science" "computer_science/basics"
 
 # Change within specific directory
-python3 .claude/skills/flashcard/change-deck.py "python" "python/advanced" base/notes
+python3 .agents/skills/flashcard/change-deck.py "python" "python/advanced" base/notes
 
 # Search from current directory
-python3 .claude/skills/flashcard/change-deck.py "math" "math/calculus" .
+python3 .agents/skills/flashcard/change-deck.py "math" "math/calculus" .
 ```
 
 ### What it does
